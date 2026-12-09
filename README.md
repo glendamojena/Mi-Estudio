@@ -11,6 +11,17 @@ Mi Estudio es una aplicación web sencilla para ayudar a estudiantes a organizar
 - Guardar la información en el almacenamiento local del navegador (`localStorage`).
 - Interfaz adaptable a computadoras y dispositivos móviles.
 
+## Cambios en la versión 1.1
+
+- Evita tareas y sesiones duplicadas por nombre, asignatura y fecha.
+- Permite editar y eliminar tareas, asignaturas y sesiones.
+- Incluye 12 colores para identificar asignaturas.
+- Añade filtros de estado para sesiones y ordenación de tareas por asignatura, fecha o prioridad.
+- Incorpora temporizador con iniciar, pausar y finalizar; al llegar a cero completa la sesión automáticamente.
+- Acepta fechas en formato `dd/mm/yyyy` y bloquea fechas anteriores al día actual.
+- Permite crear subtareas vinculadas a una tarea principal.
+- Mejora el rendimiento mediante eventos delegados y cálculos agrupados de estadísticas.
+
 ## Cómo ejecutar
 1. Descarga o clona este repositorio.
 2. Abre `index.html` en un navegador moderno.

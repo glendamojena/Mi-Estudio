@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="StudyFlow: organiza asignaturas, tareas y sesiones de estudio.">
+  <meta name="description" content="Mi Estudio: organiza asignaturas, tareas y sesiones de estudio.">
   <title>Mi Estudio | Organiza tu aprendizaje</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -22,7 +22,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="mini-note"><span class="note-icon">✦</span><b>Un paso a la vez</b><p>La constancia convierte los objetivos en logros.</p></div>
-        <span class="side-foot">MI ESTUDIO · 1.0</span>
+        <span class="side-foot">MI ESTUDIO · 1.1</span>
       </div>
     </aside>
 
@@ -50,7 +50,7 @@
 
       <section id="tasks-view" class="view hidden">
         <div class="section-intro"><div><p class="eyebrow">MANTÉN TODO BAJO CONTROL</p><h2>Mis tareas</h2><p>Registra tus actividades y marca tus avances.</p></div><button class="primary-btn" id="add-task">＋ Añadir tarea</button></div>
-        <div class="filter-row"><button class="filter-chip selected" data-filter="all">Todas</button><button class="filter-chip" data-filter="pending">Pendientes</button><button class="filter-chip" data-filter="completed">Completadas</button></div>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="all">Todas</button><button class="filter-chip" data-filter="pending">Pendientes</button><button class="filter-chip" data-filter="completed">Completadas</button><label class="sort-control">Ordenar por <select id="task-sort"><option value="subject">Asignatura</option><option value="due">Fecha de entrega</option><option value="priority">Prioridad</option></select></label></div>
         <div id="all-tasks" class="panel task-list"></div>
       </section>
 
@@ -61,36 +61,36 @@
 
       <section id="sessions-view" class="view hidden">
         <div class="section-intro"><div><p class="eyebrow">PLANIFICA TU TIEMPO</p><h2>Sesiones de estudio</h2><p>Divide tus objetivos en bloques de estudio alcanzables.</p></div><button class="primary-btn" id="add-session">＋ Nueva sesión</button></div>
-        <div id="session-list" class="panel session-list"></div>
+        <div class="filter-row" id="session-filters"><button class="filter-chip selected" data-session-filter="all">Todas</button><button class="filter-chip" data-session-filter="pending">Pendientes</button><button class="filter-chip" data-session-filter="completed">Completadas</button></div><div id="session-list" class="panel session-list"></div>
       </section>
     </main>
   </div>
 
   <dialog id="task-dialog" class="modal">
     <form id="task-form" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow">ORGANIZA TU TRABAJO</p><h2>Nueva tarea</h2></div><button type="button" class="close-btn" data-close="task-dialog">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">ORGANIZA TU TRABAJO</p><h2 id="task-dialog-title">Nueva tarea</h2></div><button type="button" class="close-btn" data-close="task-dialog">×</button></div>
       <label>Nombre de la tarea<input name="title" required maxlength="80" placeholder="Ej. Repasar estructuras de datos"></label>
       <label>Asignatura<select name="subject" id="task-subject"><option value="">Sin asignatura</option></select></label>
-      <div class="form-two"><label>Fecha de entrega<input name="due" type="date"></label><label>Prioridad<select name="priority"><option value="Normal">Normal</option><option value="Alta">Alta</option><option value="Baja">Baja</option></select></label></div>
-      <p class="form-error" id="task-error" role="alert"></p><button class="primary-btn full-btn" type="submit">Guardar tarea</button>
+      <div class="form-two"><label>Fecha de entrega<input name="due" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" autocomplete="off"></label><label>Prioridad<select name="priority"><option value="Normal">Normal</option><option value="Alta">Alta</option><option value="Baja">Baja</option></select></label></div>
+      <label>Tarea principal (opcional)<select name="parentId" id="task-parent"><option value="">Ninguna</option></select></label><p class="form-error" id="task-error" role="alert"></p><button class="primary-btn full-btn" type="submit">Guardar tarea</button>
     </form>
   </dialog>
 
   <dialog id="subject-dialog" class="modal">
     <form id="subject-form" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow">TU PLAN DE ESTUDIO</p><h2>Nueva asignatura</h2></div><button type="button" class="close-btn" data-close="subject-dialog">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">TU PLAN DE ESTUDIO</p><h2 id="subject-dialog-title">Nueva asignatura</h2></div><button type="button" class="close-btn" data-close="subject-dialog">×</button></div>
       <label>Nombre de la asignatura<input name="name" required maxlength="50" placeholder="Ej. Programación web"></label>
-      <label>Color<select name="color"><option value="lavender">Lavanda</option><option value="peach">Durazno</option><option value="mint">Menta</option><option value="blue">Azul</option></select></label>
+      <label>Color<select name="color"><option value="lavender">Lavanda</option><option value="peach">Durazno</option><option value="mint">Menta</option><option value="blue">Azul</option><option value="rose">Rosa</option><option value="yellow">Amarillo</option><option value="teal">Turquesa</option><option value="coral">Coral</option><option value="indigo">Índigo</option><option value="green">Verde</option><option value="gray">Gris</option><option value="violet">Violeta</option></select></label>
       <p class="form-error" id="subject-error" role="alert"></p><button class="primary-btn full-btn" type="submit">Guardar asignatura</button>
     </form>
   </dialog>
 
   <dialog id="session-dialog" class="modal">
     <form id="session-form" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow">RESERVA UN MOMENTO PARA APRENDER</p><h2>Nueva sesión</h2></div><button type="button" class="close-btn" data-close="session-dialog">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">RESERVA UN MOMENTO PARA APRENDER</p><h2 id="session-dialog-title">Nueva sesión</h2></div><button type="button" class="close-btn" data-close="session-dialog">×</button></div>
       <label>¿Qué vas a estudiar?<input name="topic" required maxlength="80" placeholder="Ej. Repasar POO en Java"></label>
       <label>Asignatura<select name="subject" id="session-subject"><option value="">Sin asignatura</option></select></label>
-      <div class="form-two"><label>Fecha<input name="date" type="date" required></label><label>Duración (minutos)<input name="duration" type="number" min="10" max="300" value="45" required></label></div>
+      <div class="form-two"><label>Fecha<input name="date" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" autocomplete="off" required></label><label>Duración (minutos)<input name="duration" type="number" min="10" max="300" value="45" required></label></div>
       <p class="form-error" id="session-error" role="alert"></p><button class="primary-btn full-btn" type="submit">Guardar sesión</button>
     </form>
   </dialog>
