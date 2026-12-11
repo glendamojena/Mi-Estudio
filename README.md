@@ -22,7 +22,7 @@ Mi Estudio es una aplicación web sencilla para ayudar a estudiantes a organizar
 - Permite crear subtareas vinculadas a una tarea principal.
 - Mejora el rendimiento mediante eventos delegados y cálculos agrupados de estadísticas.
 
-## ## Cambios en la versión 1.2
+## Cambios en la versión 1.2
 
 - Incluye un indicador visual de los colores de las asignaturas.
 - Temporizador por sesión con inicio, pausa y finalización. Al llegar a cero, la sesión se marca como completada automáticamente. Si se finaliza antes, se pregunta si se desea completarla; al responder que no, se conserva como pendiente y se ajusta su duración al tiempo restante.
